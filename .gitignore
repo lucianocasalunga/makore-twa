@@ -1,0 +1,37 @@
+# Keystore — NUNCA commitar
+*.keystore
+*.jks
+*.p12
+
+# Propriedades locais
+local.properties
+
+# Build outputs
+build/
+app/build/
+.gradle/
+*.iml
+.idea/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Android Studio
+*.hprof
+.DS_Store
+
+# Memórias e docs internos — NUNCA commitar (Cláusula Pétrea 005 + política libersec)
+MEMORIA.md
+MEMORIA_RASCUNHO.md
+*_MEMORIA.md
+PLANO_*.md
+SUBMISSOES_*.md
+RASTREADOR_*.md
+RECRUTAMENTO_*.md
+
+# Segredos (redundância com a política libersec)
+.env
+.env.*
+*.pem
+*.key
+*.macaroon
