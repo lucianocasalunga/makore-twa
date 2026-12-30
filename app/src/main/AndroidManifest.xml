@@ -22,13 +22,10 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="app.libernet.makore">
 
-    
+    <!-- Android 13+ (API 33) exige declaração explícita para notificações push -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
-    
 
-    
-
-    
 
     <application
         android:name="Application"
@@ -76,6 +73,7 @@
 
         <activity android:name="LauncherActivity"
             android:alwaysRetainTaskState="true"
+            android:launchMode="singleTask"
             android:label="@string/launcherName"
             android:exported="true">
             <meta-data android:name="android.support.customtabs.trusted.DEFAULT_URL"
@@ -137,6 +135,31 @@
 
             
 
+            <!-- Share Target — MaKoré aparece no menu Compartilhar do Android -->
+            <meta-data
+                android:name="android.support.customtabs.trusted.METADATA_SHARE_TARGET"
+                android:resource="@string/shareTarget" />
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="image/*" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="video/*" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND_MULTIPLE" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="image/*" />
+            </intent-filter>
+
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -161,6 +184,13 @@
 
         <activity android:name="com.google.androidbrowserhelper.trusted.WebViewFallbackActivity"
             android:configChanges="orientation|screenSize" />
+
+        <!-- Android 13+: permite que o Chrome dispare o diálogo nativo POST_NOTIFICATIONS
+             dentro do TWA. Sem isso, Notification.requestPermission() retorna "granted"
+             na web mas o Android nunca foi perguntado → push silenciosamente descartado. -->
+        <activity
+            android:name="com.google.androidbrowserhelper.trusted.NotificationPermissionRequestActivity"
+            android:exported="false" />
 
         <provider
             android:name="androidx.core.content.FileProvider"

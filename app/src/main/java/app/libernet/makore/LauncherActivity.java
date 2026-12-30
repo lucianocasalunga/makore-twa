@@ -15,6 +15,7 @@
  */
 package app.libernet.makore;
 
+import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
 
@@ -26,11 +27,22 @@ public class LauncherActivity
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         // Edge-to-edge: obrigatório no Android 15+ (API 35+).
-        // Deve ser chamado ANTES de super.onCreate() para que o sistema não reverta.
         WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
         super.onCreate(savedInstanceState);
-        // Restrição de orientação removida: Android 16 (API 36) proíbe
-        // setRequestedOrientation() para a maioria dos apps (exceto jogos/vídeo).
+    }
+
+    @Override
+    public void onNewIntent(Intent intent) {
+        // O browser-helper só processa share target em onCreate().
+        // Quando o app já está aberto (singleTop → onNewIntent), recriamos a
+        // activity para que onCreate() seja chamado e o share seja processado.
+        String action = intent.getAction();
+        if (Intent.ACTION_SEND.equals(action) || Intent.ACTION_SEND_MULTIPLE.equals(action)) {
+            setIntent(intent);
+            recreate();
+            return;
+        }
+        super.onNewIntent(intent);
     }
 
     @Override

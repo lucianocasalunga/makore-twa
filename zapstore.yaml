@@ -1,23 +1,39 @@
 repository: https://github.com/lucianocasalunga/makore-twa
-pubkey: npub18w4xzc3x3k0cpqrrneqwumuvpfu9w6qm8tah8vztn3e92kxq780s2qg9wu
+release_source: ./app/build/outputs/apk/release/app-release.apk
+
 name: Makoré
-summary: Comunicador E2E — a verdade nasce na fonte
+summary: Encrypted Nostr messenger with groups, rooms and Lightning gifts
 description: |
-  Makoré é um comunicador de ponta a ponta (E2E) da LiberNet. A verdade nasce
-  na fonte: o nosso servidor origina, os relays Nostr são espelho secundário.
+  Makoré is a messenger built on **Nostr** by LiberNet. Your identity is a Nostr key you
+  control: no phone number needed (e-mail login is optional). The same key works in
+  Makoré, in LiberMedia and in any other Nostr app.
 
-  Sua identidade é a chave Nostr (npub/nsec) — sem e-mail, sem número de telefone.
-  Uma chave, várias portas: a mesma identidade vale no Makoré, no LiberMedia e na carteira.
+  **Features**
+  - End-to-end encrypted direct messages (NIP-17 / NIP-44), including encrypted
+    photos and voice notes
+  - NIP-29 groups and "Cord" rooms (ephemeral public rooms)
+  - Gifts and zaps in sats over Lightning
+  - Multi-device: your conversations follow your key
+  - Share to Makoré from any Android app; push notifications
+  - Wallpapers, themes and several languages
 
-  - Mensagens 1:1 criptografadas de ponta a ponta (NIP-44/NIP-17)
-  - Grupos E2E e salas efêmeras (Cord)
-  - Mídia, áudio e presentes em Bitcoin (Lightning)
-  - Multi-dispositivo — histórico sincronizado pela sua chave
-  - Interoperável com o mundo Nostr
+  **Good to know**
+  - Groups and Cord rooms are not end-to-end encrypted; direct messages are.
+  - This app is a Trusted Web Activity (TWA): a small Android wrapper around the
+    Makoré web app at https://makore.libernet.app. It needs Chrome or another browser
+    that supports TWA. The wrapper source is MIT licensed.
 
-assets:
-  - ./app/build/outputs/apk/release/app-release.apk
-tags: nostr messenger e2e bitcoin lightning privacy
+  ---
+
+  **Português:** Makoré é o mensageiro Nostr da LiberNet. DMs criptografadas de ponta a
+  ponta (texto, fotos, vídeos e áudio), grupos NIP-29, salas Cord e presentes em sats pela
+  Lightning. Sem número de telefone: sua identidade é a sua chave Nostr.
 license: MIT
-homepage: https://makore.libernet.app
+website: https://makore.libernet.app
+tags: [nostr, messenger, encrypted, bitcoin, lightning, privacy]
+
 icon: ./store_icon.png
+release_notes: ./CHANGELOG.md
+
+supported_nips: ["01", "17", "29", "44", "57", "59"]
+metadata_sources: []
