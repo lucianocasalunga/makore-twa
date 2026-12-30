@@ -33,6 +33,12 @@ website: https://makore.libernet.app
 tags: [nostr, messenger, encrypted, bitcoin, lightning, privacy]
 
 icon: ./store_icon.png
+images:
+  - ./zapstore-assets/01.jpg
+  - ./zapstore-assets/02.jpg
+  - ./zapstore-assets/03.jpg
+  - ./zapstore-assets/04.jpg
+  - ./zapstore-assets/05.jpg
 release_notes: ./CHANGELOG.md
 
 supported_nips: ["01", "17", "29", "44", "57", "59"]
